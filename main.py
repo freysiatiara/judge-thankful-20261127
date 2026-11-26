@@ -43,6 +43,10 @@ def main():
     with open(path, "w", encoding="utf-8", newline="") as handle:
         handle.write(TEXT)
     os.chmod(path, 0o644)
+    with open(path, "r", encoding="utf-8", newline="") as handle:
+        written = handle.read()
+    if written != TEXT or len(written.encode("utf-8")) != 264:
+        raise ValueError("written entry does not match TEXT")
 
 
 if __name__ == "__main__":
